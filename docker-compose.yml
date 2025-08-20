@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  classement-fft:
+    build: .
+    container_name: classement-fft
+    volumes:
+      # Mount the current directory to allow easy development
+      - .:/app
+    # Uncomment the line below if you want to run interactively
+    # stdin_open: true
+    # tty: true
