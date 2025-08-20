@@ -1,45 +1,45 @@
 #!/bin/bash
 
-# Classement FFT Simulation Script
-# This script runs the tennis ranking simulation
+# Classement FFT Simulation Script (Python Version)
+# This script runs the tennis ranking simulation using Docker
 
 set -e  # Exit on any error
 
-echo "🎾 Classement FFT Simulation"
-echo "=============================="
+echo "🎾 Classement FFT Simulation (Python)"
+echo "====================================="
 
-# Check if Python 3 is available
-if command -v python3 &> /dev/null; then
-    PYTHON_CMD="python3"
-elif command -v python &> /dev/null; then
-    PYTHON_CMD="python"
+# Check if Docker is available
+if command -v docker &> /dev/null; then
+    echo "🐳 Using Docker: $(docker --version)"
 else
-    echo "❌ Error: Python not found. Please install Python 3."
+    echo "❌ Error: Docker not found. Please install Docker."
     exit 1
 fi
 
-echo "🐍 Using Python: $($PYTHON_CMD --version)"
-
-# Check if the main.py file exists
-if [ ! -f "main.py" ]; then
-    echo "❌ Error: main.py not found in current directory"
+# Check if docker-compose is available
+if command -v docker-compose &> /dev/null; then
+    COMPOSE_CMD="docker-compose"
+elif docker compose version &> /dev/null; then
+    COMPOSE_CMD="docker compose"
+else
+    echo "❌ Error: docker-compose not found. Please install docker-compose."
     exit 1
 fi
 
-# Check if the lib directory exists
-if [ ! -d "lib" ]; then
-    echo "❌ Error: lib directory not found"
+# Check if the docker-compose.yml file exists
+if [ ! -f "docker-compose.yml" ]; then
+    echo "❌ Error: docker-compose.yml not found in current directory"
     exit 1
 fi
 
 echo "📁 Project structure verified"
 echo ""
 
-# Run the simulation
-echo "🚀 Starting simulation..."
+# Run the simulation using Docker
+echo "🚀 Starting simulation with Docker..."
 echo ""
 
-$PYTHON_CMD main.py
+$COMPOSE_CMD up --build
 
 echo ""
 echo "✅ Simulation completed successfully!"

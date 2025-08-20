@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  classement-fft-rust:
+    build: .
+    container_name: classement-fft-rust
+    volumes:
+      # Mount the current directory to allow easy development
+      - .:/usr/src/app
+    # Uncomment the line below if you want to run interactively
+    # stdin_open: true
+    # tty: true
